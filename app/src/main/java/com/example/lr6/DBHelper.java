@@ -32,11 +32,13 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     private void copyDB() {
-        if (!checkDB()) {
+        if (checkDB()) {
             this.getReadableDatabase();
             try {
                 copyDBFile();
-            } catch (IOException e) {}
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
@@ -45,8 +47,8 @@ public class DBHelper extends SQLiteOpenHelper {
         OutputStream outputStream = new FileOutputStream(DB_LOCATION + DB_NAME);
         byte[] buffer = new byte[1024];
         int length;
-        while ((length = inputStream.read(buffer)) > 0) {
-            outputStream.write(buffer, 0, length);
+        while ((length = inputStream.read(buffer)) > 0){
+            outputStream.write(buffer,0,length);
         }
         outputStream.flush();
         outputStream.close();
